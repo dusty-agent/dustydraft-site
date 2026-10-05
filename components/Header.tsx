@@ -27,6 +27,14 @@ export default function Header() {
         <nav className="flex items-center gap-5 md:gap-7 text-sm">
 
           <Link
+            href="/pr"
+            className="hidden sm:inline hover:opacity-50 transition"
+          >
+            PR
+          </Link>
+
+          
+          <Link
             href="/brands"
             className="hidden sm:inline hover:opacity-50 transition"
           >
