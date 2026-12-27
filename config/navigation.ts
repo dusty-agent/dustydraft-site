@@ -34,6 +34,7 @@ export type NavigationItem = {
       id: "b2c",
       label: "B2C",
       items: [
+      { label: "Games", href: "/games" },
         { label: "AssetPicker", href: "/brands/assetpicker" },
         { label: "Dustie", href: "/brands/dustie" },
         { label: "Workspace", href: "/workspace" },
