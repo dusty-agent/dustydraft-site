@@ -6,6 +6,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dustydraft.com"),
   title: "DUSTY DRAFT",
   description:
     "Development Studio & Intelligence Lab. Building software, AI services and digital products.",

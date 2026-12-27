@@ -1,307 +1,194 @@
 import Link from "next/link";
 
-export default function Footer() {
-  return (
-    <footer className="bg-black text-white">
-      <div className="max-w-5xl mx-auto px-6 py-16">
+import { visibleNavigation } from "../config/navigation";
 
-        {/* Brand */}
+// ==================================================
+// Footer Navigation
+// ==================================================
+
+const footerLabels: Record<string, string> = {
+  lab: "Lab",
+  b2b: "B2B Business",
+  b2c: "B2C Business",
+  resources: "Resources",
+  company: "Company",
+};
+
+// ==================================================
+// External Channels
+// ==================================================
+
+const externalGroups = [
+  {
+    title: "Network",
+    items: [
+      {
+        label: "draft.best",
+        href: "https://draft.best",
+      },
+      {
+        label: "Dustie Alpha",
+        href: "https://www.dustie.xyz",
+      },
+    ],
+  },
+  {
+    title: "Media",
+    items: [
+      {
+        label: "DustyDraft YouTube",
+        href: "https://www.youtube.com/@dustydraft",
+      },
+      {
+        label: "AssetPicker YouTube",
+        href: "https://www.youtube.com/@assetpicker",
+      },
+      {
+        label: "Dustie Buddy",
+        href: "https://instagram.com/dustiebuddy",
+      },
+    ],
+  },
+  {
+    title: "Other Channels",
+    items: [
+      {
+        label: "DraftAmbient",
+        href: "https://www.youtube.com/@draftambient",
+      },
+      {
+        label: "Mood Archives",
+        href: "https://instagram.com/moodarchives.kr",
+      },
+    ],
+  },
+];
+
+// ==================================================
+// Footer
+// ==================================================
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-dd-black text-white">
+      <div className="mx-auto max-w-5xl px-6 py-16">
+
+        {/* =========================================
+            IDENTITY
+        ========================================= */}
+
         <Link
           href="/"
-          className="text-2xl font-semibold tracking-wide hover:opacity-80 transition"
+          className="text-2xl font-semibold tracking-wide transition hover:opacity-80"
         >
           DUSTYDRAFT®
         </Link>
 
-        <p className="mt-4 leading-7 text-neutral-400 max-w-2xl">
-          AI와 기술을 활용해 아이디어를 제품, 서비스와 브랜드로 발전시킵니다.
+        <p className="mt-3 text-sm text-neutral-400">
+          Development Studio & Intelligence Lab.
+        </p>
+
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-neutral-400">
+          기술과 연구개발을 통해 브랜드와 사업의 성장을
+          지원합니다.
           <br />
 
           <span className="text-neutral-500">
-            Technology, products, services and brand incubation by draft.
+            Research, development and technology
+            for brands and businesses.
           </span>
         </p>
 
 
-        {/* Explore */}
-        <div className="mt-12">
+        {/* =========================================
+            MAIN NAVIGATION
+        ========================================= */}
 
-          <p className="text-xs tracking-[0.25em] text-neutral-500 uppercase">
-            Explore
-          </p>
+        <nav
+          aria-label="Footer navigation"
+          className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-white/10 pt-10 sm:grid-cols-3 lg:grid-cols-5"
+        >
+          {visibleNavigation.map((group) => (
+            <section key={group.id}>
 
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm">
+              <h2 className="text-sm font-medium text-white">
+                {footerLabels[group.id] || group.label}
+              </h2>
 
-            <Link
-              href="/brands"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Brands →
-            </Link>
+              <div className="mt-5 flex flex-col gap-3">
 
-            <Link
-              href="/workspace"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Workspace →
-            </Link>
+                {group.items.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-sm leading-6 text-neutral-400 transition hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
 
-            <Link
-              href="/library"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Library →
-            </Link>
+              </div>
 
-            <Link
-              href="/insights"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Insights →
-            </Link>
-
-            <Link
-              href="/about"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              About →
-            </Link>
-
-          </div>
-
-        </div>
+            </section>
+          ))}
+        </nav>
 
 
-        {/* Brands & Products */}
-        <div className="mt-10">
+        {/* =========================================
+            NETWORK / MEDIA / OTHER CHANNELS
+        ========================================= */}
 
-          <p className="text-xs tracking-[0.25em] text-neutral-500 uppercase">
-            Brands & Products
-          </p>
+        <div className="mt-12 grid grid-cols-1 gap-8 border-t border-white/10 pt-8 sm:grid-cols-3">
 
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm">
+          {externalGroups.map((group) => (
+            <section key={group.title}>
 
-            <Link
-              href="/brands/dustie"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Dustie →
-            </Link>
+              <h2 className="text-sm font-medium text-white">
+                {group.title}
+              </h2>
 
-            <Link
-              href="/brands/assetpicker"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              AssetPicker →
-            </Link>
+              <div className="mt-5 flex flex-col gap-3">
 
-            <Link
-              href="/brands/exotic-ordinary"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              EXOTIC ORDINARY® →
-            </Link>
+                {group.items.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm leading-6 text-neutral-400 transition hover:text-white"
+                  >
+                    {item.label} ↗
+                  </a>
+                ))}
 
-            <Link
-              href="/brands/voutiq"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Voutiq →
-            </Link>
+              </div>
 
-            <Link
-              href="/brands/the-exotic-voutique"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              The Exotic Voutique™ →
-            </Link>
-
-            <Link
-              href="/brands/the-exotic-boutique"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              The Exotic Boutique →
-            </Link>
-
-          </div>
+            </section>
+          ))}
 
         </div>
 
 
-        {/* Channels / Media */}
-        <div className="mt-10">
+        {/* =========================================
+            POLICY
+        ========================================= */}
 
-          <p className="text-xs tracking-[0.25em] text-neutral-500 uppercase">
-            Channels / Media
-          </p>
+        <section className="mt-12 border-t border-white/10 pt-8">
 
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm">
-
-            <a
-              href="https://www.youtube.com/@dustydraft"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              DustyDraft YouTube ↗
-            </a>
-
-            <a
-              href="https://www.youtube.com/@assetpicker"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              AssetPicker YouTube ↗
-            </a>
-
-            <a
-              href="https://www.youtube.com/@draftambient"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              DraftAmbient ↗
-            </a>
-
-            <a
-              href="https://instagram.com/moodarchives.kr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Mood Archives ↗
-            </a>
-
-            <a
-              href="https://instagram.com/exoticordinary_official"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Exotic Ordinary Instagram ↗
-            </a>
-
-            <a
-              href="https://instagram.com/dustiebuddy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Dustie Buddy ↗
-            </a>
-
-          </div>
-
-        </div>
-
-
-        {/* Build */}
-        <div className="mt-10">
-
-          <p className="text-xs tracking-[0.25em] text-neutral-500 uppercase">
-            Build
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm">
-
-            <Link
-              href="/api"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Public API →
-            </Link>
-
-            <Link
-              href="/open-source"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Open Source →
-            </Link>
-
-            <Link
-              href="/workspace/real-estate-toolkit"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Real Estate Toolkit →
-            </Link>
-
-            <Link
-              href="/workspace/assist"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              ASSIST →
-            </Link>
-
-            <a
-              href="https://www.dustie.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition"
-            >
-              Dustie Alpha ↗
-            </a>
-
-          </div>
-
-        </div>
-
-
-        {/* Network */}
-        <div className="mt-10">
-
-          <p className="text-xs tracking-[0.25em] text-neutral-500 uppercase">
-            Network
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm">
-
-            <a
-              href="https://draft.best"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-white transition"
-            >
-              draft.best ↗
-            </a>
-
-            <a
-              href="https://exoticordinary.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-white transition"
-            >
-              exoticordinary.com ↗
-            </a>
-
-            <a
-              href="https://www.dustie.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-white transition"
-            >
-              dustie.xyz ↗
-            </a>
-
-          </div>
-
-        </div>
-
-
-        {/* Policy */}
-        <div className="mt-12 pt-8 border-t border-white/10">
-
-          <p className="text-xs tracking-[0.25em] text-neutral-500 uppercase">
+          <h2 className="text-sm font-medium text-white">
             Policy
-          </p>
+          </h2>
 
-          <div className="mt-5 flex flex-wrap gap-8 text-sm">
+          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 text-sm">
 
             <Link
               href="/terms"
-              className="text-neutral-300 hover:text-white transition"
+              className="text-neutral-300 transition hover:text-white"
             >
               이용약관
+
               <span className="ml-2 text-neutral-500">
                 Terms of Service
               </span>
@@ -309,9 +196,10 @@ export default function Footer() {
 
             <Link
               href="/privacy"
-              className="text-neutral-300 hover:text-white transition"
+              className="text-neutral-300 transition hover:text-white"
             >
               개인정보처리방침
+
               <span className="ml-2 text-neutral-500">
                 Privacy Policy
               </span>
@@ -319,9 +207,10 @@ export default function Footer() {
 
             <Link
               href="/ai-policy"
-              className="text-neutral-300 hover:text-white transition"
+              className="text-neutral-300 transition hover:text-white"
             >
               AI 정책
+
               <span className="ml-2 text-neutral-500">
                 AI Policy
               </span>
@@ -329,21 +218,25 @@ export default function Footer() {
 
           </div>
 
-        </div>
+        </section>
 
 
-        {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-white/10">
+        {/* =========================================
+            COPYRIGHT
+        ========================================= */}
+
+        <div className="mt-10 border-t border-white/10 pt-8">
 
           <p className="text-sm text-neutral-400">
-            © 2019–2026 DUSTYDRAFT®. All Rights Reserved.
+            © 2019–{currentYear} DUSTYDRAFT®.
+            All Rights Reserved.
           </p>
 
-          <p className="mt-2 text-sm text-neutral-500">
+          <p className="mt-3 text-xs leading-6 text-neutral-500">
             DUSTYDRAFT®는 드래프트(draft)의 등록상표입니다.
             <br />
 
-            <span className="text-neutral-600">
+            <span className="text-neutral-500">
               DUSTYDRAFT® is a registered trademark of draft.
             </span>
           </p>
@@ -351,37 +244,40 @@ export default function Footer() {
         </div>
 
 
-        {/* Legal */}
-        <div className="mt-12 pt-8 border-t border-white/10 space-y-7">
+        {/* =========================================
+            LEGAL
+        ========================================= */}
 
-          <p className="text-xs leading-7 text-neutral-500">
-            본 웹사이트의 디자인, 데이터셋, 소스코드 및 기타 콘텐츠의
-            저작권은 드래프트(draft) 또는 정당한 권리자에게 있습니다.
+        <div className="mt-8 max-w-3xl space-y-5 text-xs leading-7 text-neutral-500">
+
+          <p>
+            본 웹사이트의 디자인, 데이터셋, 소스코드 및 기타
+            콘텐츠의 저작권은 드래프트(draft) 또는 정당한
+            권리자에게 있습니다.
             <br />
 
-            <span className="text-neutral-600">
-              Software, datasets, source code, documentation and other
-              contents are protected by applicable copyright and trademark laws.
-            </span>
+            Software, datasets, source code, documentation
+            and other contents are protected by applicable
+            copyright and trademark laws.
           </p>
 
-          <p className="text-xs leading-7 text-neutral-500">
+          <p>
             일부 프로젝트는 오픈소스로 공개되며,
             각 저장소의 LICENSE에 따라 사용할 수 있습니다.
-            DUSTYDRAFT® 브랜드와 상표는 해당 오픈소스 라이선스에
-            포함되지 않습니다.
+
+            DUSTYDRAFT® 브랜드와 상표는 해당 오픈소스
+            라이선스에 포함되지 않습니다.
             <br />
 
-            <span className="text-neutral-600">
-              Some projects are released as open source under their respective
-              licenses. The DUSTYDRAFT® name, trademark, logo and brand identity
-              are not licensed as part of those projects.
-            </span>
+            Some projects are released as open source under
+            their respective licenses. The DUSTYDRAFT® name,
+            trademark, logo and brand identity are not
+            licensed as part of those projects.
           </p>
 
-          <p className="text-xs leading-7 text-neutral-600">
-            The DUSTYDRAFT® name, logo and brand identity may not be used
-            without prior written permission.
+          <p>
+            The DUSTYDRAFT® name, logo and brand identity
+            may not be used without prior written permission.
           </p>
 
         </div>
