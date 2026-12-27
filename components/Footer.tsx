@@ -1,5 +1,4 @@
 import Link from "next/link";
-
 import { visibleNavigation } from "../config/navigation";
 
 // ==================================================
@@ -13,6 +12,21 @@ const footerLabels: Record<string, string> = {
   resources: "Resources",
   company: "Company",
 };
+
+// ==================================================
+// Contact
+// ==================================================
+
+const contacts = [
+  {
+    label: "Research & Development",
+    email: "lab@dustydraft.com",
+  },
+  {
+    label: "Business & General Inquiries",
+    email: "contact@dustydraft.com",
+  },
+];
 
 // ==================================================
 // External Channels
@@ -76,30 +90,72 @@ export default function Footer() {
       <div className="mx-auto max-w-5xl px-6 py-16">
 
         {/* =========================================
-            IDENTITY
+            IDENTITY & CONTACT
         ========================================= */}
 
-        <Link
-          href="/"
-          className="text-2xl font-semibold tracking-wide transition hover:opacity-80"
-        >
-          DUSTYDRAFT®
-        </Link>
+        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
 
-        <p className="mt-3 text-sm text-neutral-400">
-          Development Studio & Intelligence Lab.
-        </p>
+          {/* Identity */}
 
-        <p className="mt-5 max-w-2xl text-sm leading-7 text-neutral-400">
-          기술과 연구개발을 통해 브랜드와 사업의 성장을
-          지원합니다.
-          <br />
+          <section>
 
-          <span className="text-neutral-500">
-            Research, development and technology
-            for brands and businesses.
-          </span>
-        </p>
+            <Link
+              href="/"
+              className="text-2xl font-semibold tracking-wide transition hover:opacity-80"
+            >
+              DUSTYDRAFT®
+            </Link>
+
+            <p className="mt-3 text-sm text-neutral-400">
+              Development Studio & Intelligence Lab.
+            </p>
+
+            <p className="mt-5 max-w-md text-sm leading-7 text-neutral-400">
+              기술과 연구개발을 통해 브랜드와 사업의
+              성장을 지원합니다.
+
+              <br />
+
+              <span className="text-neutral-500">
+                Research, development and technology
+                for brands and businesses.
+              </span>
+            </p>
+
+          </section>
+
+          {/* Contact */}
+
+          <section className="border-t border-white/10 pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+
+            <h2 className="text-sm font-medium text-white">
+              Contact
+            </h2>
+
+            <div className="mt-5 flex flex-col gap-5">
+
+              {contacts.map((contact) => (
+                <div key={contact.email}>
+
+                  <p className="text-xs text-neutral-500">
+                    {contact.label}
+                  </p>
+
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="mt-1 inline-block text-sm text-neutral-300 transition hover:text-white hover:underline hover:underline-offset-4"
+                  >
+                    {contact.email}
+                  </a>
+
+                </div>
+              ))}
+
+            </div>
+
+          </section>
+
+        </div>
 
 
         {/* =========================================
@@ -110,6 +166,7 @@ export default function Footer() {
           aria-label="Footer navigation"
           className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-white/10 pt-10 sm:grid-cols-3 lg:grid-cols-5"
         >
+
           {visibleNavigation.map((group) => (
             <section key={group.id}>
 
@@ -133,6 +190,7 @@ export default function Footer() {
 
             </section>
           ))}
+
         </nav>
 
 
@@ -234,6 +292,7 @@ export default function Footer() {
 
           <p className="mt-3 text-xs leading-6 text-neutral-500">
             DUSTYDRAFT®는 드래프트(draft)의 등록상표입니다.
+
             <br />
 
             <span className="text-neutral-500">
@@ -254,6 +313,7 @@ export default function Footer() {
             본 웹사이트의 디자인, 데이터셋, 소스코드 및 기타
             콘텐츠의 저작권은 드래프트(draft) 또는 정당한
             권리자에게 있습니다.
+
             <br />
 
             Software, datasets, source code, documentation
@@ -267,6 +327,7 @@ export default function Footer() {
 
             DUSTYDRAFT® 브랜드와 상표는 해당 오픈소스
             라이선스에 포함되지 않습니다.
+
             <br />
 
             Some projects are released as open source under
