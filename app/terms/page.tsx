@@ -1,4 +1,3 @@
-
 export default function TermsPage() {
   return (
     <main className="max-w-4xl mx-auto px-8 py-24">
@@ -569,6 +568,14 @@ export default function TermsPage() {
           </h2>
 
           <p>
+            본 약관이 적용되는 모바일 게임에는
+            Gem Match (com.dustydraft.gem_match)와
+            Gem Atelier (com.dustydraft.gem_atelier)가 포함됩니다.
+            게임 내 보석, 주얼리, 점수 및 보상은 가상의 콘텐츠이며
+            실제 상품이나 금전적 가치를 의미하지 않습니다.
+          </p>
+
+          <p className="mt-3">
             사업자는 이용자에게 본 약관 및
             관련 라이선스에 따라 게임 및
             애플리케이션을 개인적인 목적으로
@@ -597,6 +604,14 @@ export default function TermsPage() {
             적용될 수 있습니다.
           </p>
 
+          <p lang="en" className="mt-4 italic text-[#8A7A72]">
+            These Terms apply to Gem Match
+            (com.dustydraft.gem_match) and Gem Atelier
+            (com.dustydraft.gem_atelier). In-game gemstones,
+            jewelry, scores and rewards are virtual content
+            and do not represent real goods or monetary value.
+          </p>
+
           <p className="mt-4 italic text-[#8A7A72]">
             Users are granted a limited, non-exclusive
             and non-transferable license to use
@@ -615,6 +630,11 @@ export default function TermsPage() {
           </h2>
 
           <p>
+            Gem Match 및 Gem Atelier의 현재 버전(0.1.0)에는
+            광고 및 이용자 추적을 위한 분석 SDK가 포함되어 있지 않습니다.
+          </p>
+
+          <p className="mt-3">
             게임 또는 애플리케이션에 광고가
             포함된 경우 배너 광고, 전면 광고,
             보상형 광고 등의 형태로 제공될 수 있습니다.
@@ -639,6 +659,12 @@ export default function TermsPage() {
             개인정보 처리방침에 따릅니다.
           </p>
 
+          <p lang="en" className="mt-4 italic text-[#8A7A72]">
+            The current versions (0.1.0) of Gem Match and Gem Atelier
+            do not include advertisements or analytics SDKs
+            used to track users.
+          </p>
+
           <p className="mt-4 italic text-[#8A7A72]">
             Where applicable, games and applications
             may include advertisements, rewarded ads,
@@ -656,6 +682,11 @@ export default function TermsPage() {
           </h2>
 
           <p>
+            Gem Match 및 Gem Atelier의 현재 버전(0.1.0)은
+            무료로 제공되며 인앱 결제를 포함하지 않습니다.
+          </p>
+
+          <p className="mt-3">
             유료 게임 또는 인앱 결제가 제공되는 경우
             이용자는 안내된 가격과 결제 조건에 따라
             디지털 콘텐츠, 게임 아이템, 가상 재화
@@ -686,6 +717,11 @@ export default function TermsPage() {
             이용자의 청약철회, 환불 및
             기타 소비자 보호에 관한 법적 권리는
             본 약관에 의해 제한되지 않습니다.
+          </p>
+
+          <p lang="en" className="mt-4 italic text-[#8A7A72]">
+            The current versions (0.1.0) of Gem Match and Gem Atelier
+            are provided free of charge and do not include in-app purchases.
           </p>
 
           <p className="mt-4 italic text-[#8A7A72]">
@@ -726,22 +762,38 @@ export default function TermsPage() {
           </p>
 
           <p className="mt-4">
-            자세한 내용은{" "}
-            <a
-              href="/privacy"
-              className="underline hover:opacity-70"
-            >
-              개인정보 처리방침 (Privacy Policy)
-            </a>
-            을 참고하시기 바랍니다.
+            서비스별 개인정보 처리에 관한 자세한 사항은
+            아래의 개인정보 처리방침을 참고하시기 바랍니다.
           </p>
+
+          <ul className="list-disc ml-6 mt-3 space-y-2">
+            <li>
+              웹사이트:{" "}
+              <a
+                href="/privacy"
+                className="underline hover:opacity-70"
+              >
+                웹사이트 개인정보 처리방침 (Website Privacy Policy)
+              </a>
+            </li>
+            <li>
+              모바일 게임 (Gem Match 및 Gem Atelier):{" "}
+              <a
+                href="/games/privacy"
+                className="underline hover:opacity-70"
+              >
+                게임 개인정보 처리방침 (Games Privacy Policy)
+              </a>
+            </li>
+          </ul>
 
           <p className="mt-4 italic text-[#8A7A72]">
             Personal data is handled in accordance
             with applicable privacy laws and
-            our Privacy Policy. Users may exercise
-            their data protection rights as
-            provided by applicable laws.
+            the applicable Website Privacy Policy
+            or Games Privacy Policy, linked above.
+            Users may exercise their data protection rights
+            as provided by applicable laws.
           </p>
         </section>
 
